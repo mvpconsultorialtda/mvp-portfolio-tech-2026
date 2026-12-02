@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Índice de features MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Mesmo caderno azul-marinho do marcador de agenda. Página pública: só o botão; o índice fica atrás do login Google. */
+:root{--papel:#fff;--fundo:#eef1f5;--tinta:#0e1f3a;--tinta2:#4a5872;--linha:#c9d1dd;--realce:#e8b100;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--sans);line-height:1.5}
+body{padding:0 max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:680px;margin:0 auto;background:var(--papel);border-left:1px solid var(--linha);border-right:1px solid var(--linha);min-height:100vh}
+.topo{background:var(--tinta);color:#fff;padding:14px 20px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+.topo span{color:var(--realce)}
+main{padding:28px 20px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:1.65rem;line-height:1.2}
+p{margin:0;color:var(--tinta2)}
+ul{margin:0;padding-left:20px;color:var(--tinta2)}
+.botao{display:inline-block;align-self:flex-start;background:var(--tinta);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border:2px solid var(--tinta)}
+.botao:hover,.botao:focus-visible{background:#fff;color:var(--tinta);outline:none}
+.nota{font-family:var(--mono);font-size:.8rem;color:var(--tinta2);border-top:1px solid var(--linha);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo">MVP <span>Consultoria</span></div>
+  <main>
+    <h1>Índice de features da MVP</h1>
+    <p>Tudo o que a MVP tem funcionando, num lugar só, com busca:</p>
+    <ul>
+      <li>telas e rotas da plataforma MVP Agentes;</li>
+      <li>agendadores de posts e de e-mails;</li>
+      <li>rotinas e tarefas agendadas;</li>
+      <li>bots, painéis e ferramentas.</li>
+    </ul>
+    <a class="botao" href="https://mvp-agentes.duckdns.org/indice">Abrir o índice (entrar com Google)</a>
+    <p class="nota">O índice é interno. Só abre para quem entra com a conta Google da equipe.</p>
+  </main>
+</div>
+</body>
+</html>
