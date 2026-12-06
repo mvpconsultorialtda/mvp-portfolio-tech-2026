@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eleva — Tecnologia que transforma projetos aprovados em produtos</title>
+<meta name="description" content="A Eleva é o braço de tecnologia que constrói projetos técnicos, plataformas de gestão e conexões para universidades, municípios, secretarias e empresas da Bahia.">
+<meta property="og:title" content="Eleva — da ideia aprovada ao produto no mundo">
+<meta property="og:description" content="Projetos técnicos, captação, plataformas de gestão e uma rede de empresas que executa. Mais de R$ 1,5 milhão captados na Bahia.">
+<meta name="theme-color" content="#16a34a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316a34a'/%3E%3Cpath d='M9 21l7-10 7 10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--bg1:#f8faf9;--bg2:#eef7f1;--line:#e5e7eb;
+  --ink:#111827;--ink2:#374151;--ink3:#6b7280;
+  --green:#16a34a;--green-d:#15803d;--mint:#dcfce7;--lilac:#7c6cf0;--coral:#ea580c;--sun:#d97706;
+  --r:18px;--pad:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.035em}
+h1{font-size:clamp(40px,11vw,84px)}
+h2{font-size:clamp(30px,7.5vw,52px);margin:10px 0 14px}
+h3{font-size:21px;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+p.lead{font-size:clamp(17px,4.4vw,20px);color:var(--ink2);max-width:660px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:800 24px Inter,sans-serif;color:var(--green);letter-spacing:-.03em}
+.logo i{display:none}
+.nav ul{display:none;list-style:none;gap:26px;font-size:15px;color:var(--ink2);font-weight:500}
+.nav ul a{text-decoration:none}.nav ul a:hover{color:var(--green)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;background:var(--green);color:#fff;font-weight:600;text-decoration:none;font-size:15px;border:0;box-shadow:0 6px 18px rgba(22,163,74,.22)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:9px 15px;font-size:14px;box-shadow:none}
+@media(min-width:860px){.nav ul{display:flex}}
+.hero{padding:56px 0 64px;position:relative;border:0;background:linear-gradient(180deg,#f0fdf4 0%,#fff 85%);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(22,163,74,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(22,163,74,.07) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(180deg,#000,transparent 80%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero .lead{margin:22px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:44px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.stat b{display:block;font:800 clamp(24px,6.5vw,34px)/1.05 Inter,sans-serif;letter-spacing:-.03em;color:var(--green-d)}
+.stat span{font-size:13px;color:var(--ink3)}
+@media(min-width:860px){.stats{grid-template-columns:repeat(4,1fr)}}
+.flow{display:grid;gap:12px;margin-top:30px;counter-reset:s}
+.step{background:var(--bg1);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.step:before{counter-increment:s;content:"0" counter(s);font:500 12px "JetBrains Mono",monospace;color:var(--accent,var(--green));display:block;margin-bottom:8px}
+.step p{color:var(--ink2);font-size:15px;margin-top:6px}
+.step .who{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--accent,var(--green))}
+@media(min-width:860px){.flow{grid-template-columns:repeat(4,1fr)}}
+.roles{display:grid;gap:12px;margin-top:30px}
+.role{border-radius:var(--r);padding:24px;border:1px solid var(--line);background:#fff}
+.role h3{font-size:24px;margin-top:6px}
+.role .tag{font:500 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.role ul{list-style:none;margin-top:14px;display:grid;gap:8px;color:var(--ink2);font-size:15px}
+.role li{padding-left:22px;position:relative}
+.role li:before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:currentColor;opacity:.5}
+.role.eleva{background:#f0fdf4;border-color:#bbf7d0}.role.eleva .tag{color:var(--green)}
+.role.rede{background:#f5f3ff;border-color:#ddd6fe}.role.rede .tag{color:var(--lilac)}
+.role.mandacaru{background:#fffbeb;border-color:#fde68a}.role.mandacaru .tag{color:var(--sun)}
+.role a.more{display:inline-block;margin-top:16px;color:#b45309;font-weight:600;font-size:15px}
+@media(min-width:860px){.roles{grid-template-columns:1.15fr 1fr 1fr}}
+.partners{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+.partner{background:var(--bg1);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.partner .ic{font-size:26px}
+.partner h3{font-size:18px;margin:8px 0 4px}
+.partner p{font-size:14px;color:var(--ink3);line-height:1.5}
+@media(min-width:860px){.partners{grid-template-columns:repeat(4,1fr)}}
+.filters{display:flex;gap:8px;overflow-x:auto;margin:26px calc(var(--pad)*-1) 0;padding:0 var(--pad) 4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;gap:12px;margin-top:18px}
+.card{border-radius:var(--r);padding:22px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card .meta{font:500 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.card h3{margin:10px 0 8px}
+.card p{color:var(--ink2);font-size:15px;flex:1}
+.card .foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.pill{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--bg1);border:1px solid var(--line);color:var(--ink2)}
+.card a{font-size:14px;font-weight:600;color:var(--green-d);text-decoration:none}
+.card[hidden]{display:none}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+.net{margin-top:30px;border-radius:24px;padding:28px 22px;background:linear-gradient(160deg,#f0fdf4,#f5f3ff);border:1px solid var(--line)}
+.net ol{list-style:none;display:grid;gap:18px;margin-top:20px}
+.net li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.net li b{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);font:600 15px "JetBrains Mono",monospace;color:var(--green)}
+.net li p{color:var(--ink2);font-size:15px}
+.net li strong{color:var(--ink);display:block;font-size:17px}
+@media(min-width:860px){.net ol{grid-template-columns:repeat(4,1fr)}.net li{grid-template-columns:1fr}}
+.contact .box{margin-top:26px;border-radius:24px;padding:30px 22px;background:var(--green);color:#fff}
+.contact .box h2{color:#fff}
+.contact .box p{color:#dcfce7}
+.contact .box .mono{color:#bbf7d0!important}
+.contact .box .btn{background:#fff;color:var(--green-d);margin-top:18px;box-shadow:none}
+footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--ink3);font-size:14px;border-top:1px solid var(--line);background:var(--bg1)}
+footer .row{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between}
+footer a{color:var(--ink2)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#topo"><i><svg width="16" height="16" viewBox="0 0 32 32"><path d="M6 23l10-14 10 14" stroke="#7cf5c5" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Eleva</a>
+    <ul>
+      <li><a href="#como">Como funciona</a></li>
+      <li><a href="#papeis">Quem faz o quê</a></li>
+      <li><a href="#projetos">Projetos aprovados</a></li>
+      <li><a href="#rede">Rede</a></li>
+    </ul>
+    <a class="btn sm" href="#contato">Propor um projeto</a>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <div class="wrap">
+    <p class="mono">Tecnologia · Bahia · desde 2020</p>
+    <h1>Da ideia aprovada<br>ao <em>produto no mundo.</em></h1>
+    <p class="lead">A Eleva é o braço de tecnologia que constrói o projeto técnico, capta o recurso e entrega as plataformas de gestão. Quem concebe são os nossos parceiros: universidades, municípios, secretarias e empresas. Quem executa é a nossa rede.</p>
+    <div class="cta">
+      <a class="btn" href="#projetos">Ver projetos aprovados</a>
+      <a class="btn ghost" href="#como">Como trabalhamos</a>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b>+ R$ 1,5 mi</b><span>captados em projetos aprovados</span></div>
+      <div class="stat reveal"><b>+ 10</b><span>projetos aprovados em 5 editais</span></div>
+      <div class="stat reveal"><b>+ 50</b><span>bolsistas nas equipes</span></div>
+      <div class="stat reveal"><b>10</b><span>sistemas e plataformas no ar</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <p class="mono">Como funciona</p>
+    <h2>Um projeto, quatro mãos.</h2>
+    <p class="lead">A pesquisa e a ideia são do parceiro. A Eleva transforma isso em proposta técnica que aprova, a Mandacaru tira a burocracia do caminho e a rede executa.</p>
+    <div class="flow">
+      <div class="step reveal" style="--accent:var(--lilac)"><h3>Concepção</h3><p>O parceiro traz o problema, a tese ou o território. Ele é o agente da concepção e o dono da ideia.</p><span class="who">Parceiro</span></div>
+      <div class="step reveal"><h3>Projeto técnico e captação</h3><p>Lemos o edital, desenhamos o projeto, o orçamento e a arquitetura do sistema, e submetemos com conferência dupla.</p><span class="who">Eleva</span></div>
+      <div class="step reveal" style="--accent:var(--sun)"><h3>Backoffice sem travas</h3><p>Termos, aditivos, bolsistas, notas e prestação de contas andando no prazo, junto à instituição e à agência.</p><span class="who">Mandacaru</span></div>
+      <div class="step reveal" style="--accent:var(--coral)"><h3>Execução em rede</h3><p>Empresas da rede assumem as partes do projeto e geram produtos, participação e novos recursos para a Bahia.</p><span class="who">Rede parceira</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="papeis">
+  <div class="wrap">
+    <p class="mono">Quem faz o quê</p>
+    <h2>Cada um no que faz melhor.</h2>
+    <div class="roles">
+      <div class="role eleva reveal">
+        <span class="tag">Eleva · tecnologia</span>
+        <h3>Construímos o projeto e as plataformas.</h3>
+        <ul>
+          <li>Projeto técnico completo para editais de fomento</li>
+          <li>Arquitetura e desenvolvimento dos sistemas</li>
+          <li>Plataformas de gestão para acompanhar cada projeto</li>
+          <li>Conexão entre parceiros, rede e investidores</li>
+        </ul>
+      </div>
+      <div class="role rede reveal">
+        <span class="tag">Rede parceira · execução</span>
+        <h3>Quem executa está dentro da Eleva.</h3>
+        <ul>
+          <li>Empresas especializadas assumem partes do projeto</li>
+          <li>Design, desenvolvimento, conteúdo, dados e campo</li>
+          <li>Produtos com participação de quem constrói</li>
+        </ul>
+      </div>
+      <div class="role mandacaru reveal">
+        <span class="tag">Mandacaru · backoffice</span>
+        <h3>Processo que anda, sem trava.</h3>
+        <ul>
+          <li>Burocracia simplificada do edital à prestação de contas</li>
+          <li>Bolsistas, termos, aditivos e notas em dia</li>
+          <li>Processos otimizados ao máximo</li>
+        </ul>
+        <a class="more" href="https://mvpconsultorialtda.github.io/mvp-portfolio-tech-2026/mandacaru/" data-mandacaru>Conheça a Mandacaru →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parceiros">
+  <div class="wrap">
+    <p class="mono">Com quem construímos</p>
+    <h2>Os agentes da concepção.</h2>
+    <div class="partners">
+      <div class="partner reveal"><div class="ic">🎓</div><h3>Universidades</h3><p>Grupos de pesquisa que querem levar a pesquisa ao mundo com financiamento público.</p></div>
+      <div class="partner reveal"><div class="ic">🏛️</div><h3>Municípios</h3><p>Prefeituras que querem governo digital, dados e decisões com evidência.</p></div>
+      <div class="partner reveal"><div class="ic">🗂️</div><h3>Secretarias</h3><p>Órgãos do estado com desafios que viram editais e sistemas.</p></div>
+      <div class="partner reveal"><div class="ic">🏭</div><h3>Empresas</h3><p>Negócios que inovam em parceria e entram na execução e nos produtos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <p class="mono">Projetos aprovados</p>
+    <h2>O que já saiu do papel.</h2>
+    <p class="lead">Editais públicos da FAPESB, da CAPES, da SECTI/SAEB e da UNEB, executados com grupos de pesquisa da UNEB e da UEFS.</p>
+    <div class="filters" role="tablist">
+      <button class="chip on" data-f="todos">Todos</button>
+      <button class="chip" data-f="gestao">Gestão pública</button>
+      <button class="chip" data-f="educacao">Educação</button>
+      <button class="chip" data-f="inovacao">Inovação</button>
+    </div>
+    <div class="grid" id="cards">
+      <article class="card reveal" data-t="gestao" style="--c:#7cf5c5"><span class="meta">FAPESB 014/2025 · 5 projetos</span><h3>Defesa Civil da Bahia</h3><p>Cinco sistemas de apoio à decisão para a Defesa Civil, com docentes da UNEB e da UEFS: predição e alerta, resiliência territorial, comunidades resilientes, relatos por voz e foto (ClimaCom) e gestão dinâmica de riscos. Do alerta à decisão, mesmo sem internet.</p><div class="foot"><span class="pill">Quase R$ 1 mi</span><span class="pill">UNEB · UEFS</span><a href="https://climacom.vercel.app" target="_blank" rel="noopener">ClimaCom →</a><a href="https://comunidades-resilientes.vercel.app" target="_blank" rel="noopener">Comunidades →</a></div></article>
+      <article class="card reveal" data-t="gestao" style="--c:#ff9068"><span class="meta">FAPESB/SECTI/SAEB 006/2025</span><h3>Turismo de Jequié</h3><p>Cientista no Governo Municipal: SEI na Secretaria de Turismo e uma plataforma de inteligência turística com indicadores, catálogo de empreendimentos e IA rodando na estrutura do município.</p><div class="foot"><span class="pill">Quase R$ 250 mil</span><span class="pill">24 meses</span></div></article>
+      <article class="card reveal" data-t="educacao" style="--c:#ffc300"><span class="meta">CAPES InovaEDUCAÇÃO 003/2025</span><h3>XequeMath</h3><p>Jogos em que a matemática é a estratégia, para desestigmatizar os números. Ranking, conquistas e assistente com IA.</p><div class="foot"><span class="pill">Entregue</span><a href="https://xequemath.vercel.app" target="_blank" rel="noopener">Abrir →</a></div></article>
+      <article class="card reveal" data-t="educacao" style="--c:#b3a1ff"><span class="meta">CAPES InovaEDUCAÇÃO 003/2025</span><h3>EducaHubPlay</h3><p>O professor cria seu quiz em minutos: clássico, show do milhão, perfil, adivinha e trilha, com assistente alinhado à BNCC.</p><div class="foot"><span class="pill">Entregue</span><a href="https://educahubplay.vercel.app" target="_blank" rel="noopener">Abrir →</a></div></article>
+      <article class="card reveal" data-t="educacao" style="--c:#ff6b6b"><span class="meta">CAPES · FAPESB · UNEB</span><h3>HQ-Lab</h3><p>Criação, publicação e leitura de quadrinhos educativos na sala de aula, com site público de cartilhas. O único com tripé de financiamento CAPES, FAPESB e UNEB.</p><div class="foot"><span class="pill">Entregue</span><a href="https://hq-lab.vercel.app" target="_blank" rel="noopener">Abrir →</a><a href="https://cartilhas-hqlab.vercel.app" target="_blank" rel="noopener">Cartilhas →</a></div></article>
+      <article class="card reveal" data-t="educacao" style="--c:#22a87c"><span class="meta">CAPES InovaEDUCAÇÃO 003/2025</span><h3>InventAI</h3><p>Laboratório onde quem ensina com jogos monta um jogo digital ou analógico e recruta o que falta: arte, game design, impressão 3D, música, programação.</p><div class="foot"><span class="pill">Entregue</span><a href="https://inventai-uneb.vercel.app" target="_blank" rel="noopener">Abrir →</a></div></article>
+      <article class="card reveal" data-t="inovacao" style="--c:#8d78f0"><span class="meta">UNEB Proinovação 104/2024</span><h3>LabConect</h3><p>Rede de laboratórios e pesquisadores da UNEB, com matching de infraestrutura. Entregue com código-fonte e titularidade à universidade.</p><div class="foot"><span class="pill">Entregue</span><a href="https://labconnect-uneb.vercel.app" target="_blank" rel="noopener">Abrir →</a></div></article>
+      <article class="card reveal" data-t="inovacao" style="--c:#C0D31F"><span class="meta">FAPESB Centelha 3</span><h3>Startup do grupo</h3><p>Aprovada na fase final do Centelha 3. Um projeto aprovado que vira empresa: o caminho que a rede Eleva quer repetir.</p><div class="foot"><span class="pill">Em contratação</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="rede">
+  <div class="wrap">
+    <p class="mono">Depois da aprovação</p>
+    <h2>Projeto aprovado vira produto, participação e recurso para a Bahia.</h2>
+    <div class="net reveal">
+      <p class="lead">Cada projeto aprovado é dividido em partes executáveis. A Eleva conecta essas partes às empresas da rede, que entregam e ganham junto.</p>
+      <ol>
+        <li><b>1</b><div><strong>Divide</strong><p>O projeto aprovado vira um mapa de entregas: software, conteúdo, dados, design, campo.</p></div></li>
+        <li><b>2</b><div><strong>Conecta</strong><p>Cada parte vai para uma empresa da rede, com a plataforma de gestão acompanhando prazos e entregas.</p></div></li>
+        <li><b>3</b><div><strong>Gera produto</strong><p>O que nasce do projeto vira produto com vida própria, com participação de quem construiu.</p></div></li>
+        <li><b>4</b><div><strong>Capta de novo</strong><p>Produtos e resultados abrem novos editais e investimentos, e o valor fica no estado.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact">
+  <div class="wrap">
+    <div class="box reveal">
+      <p class="mono" >Vamos construir</p>
+      <h2>Tem uma ideia, um território ou um edital em vista?</h2>
+      <p>Universidade, prefeitura, secretaria ou empresa: conte o desafio e montamos juntos o caminho até a aprovação e a execução.</p>
+      <a class="btn" id="contato-link" href="#contato">Falar com a Eleva</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div><strong style="color:var(--green);font-size:18px">Eleva</strong><br>Tecnologia para projetos aprovados · Salvador, Bahia</div>
+    <div>Backoffice: <a href="https://mvpconsultorialtda.github.io/mvp-portfolio-tech-2026/mandacaru/" data-mandacaru>Mandacaru</a><br>Números de nov/2026, de termos de outorga e editais.</div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+  const f=c.dataset.f;
+  document.querySelectorAll('#cards .card').forEach(k=>k.hidden=!(f==='todos'||k.dataset.t===f));
+}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

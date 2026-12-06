@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mandacaru — Backoffice de projetos sem travas</title>
+<meta name="description" content="A Mandacaru cuida de todo o backoffice dos projetos aprovados: termos, aditivos, bolsistas, notas e prestação de contas, sem travas.">
+<meta property="og:title" content="Mandacaru — o processo que anda">
+<meta property="og:description" content="Backoffice de projetos de fomento: burocracia simplificada, prazos em dia e nenhuma trava no caminho.">
+<meta name="theme-color" content="#b45309">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23166534'/%3E%3Cpath d='M16 26V8M16 16h-5v-5M16 19h5v-6' stroke='%23fde68a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--bg1:#f8faf9;--bg2:#eef7f1;--line:#e5e7eb;
+  --ink:#111827;--ink2:#374151;--ink3:#6b7280;
+  --green:#b45309;--green-d:#92400e;--mint:#fef3c7;--cactus:#166534;--lilac:#7c6cf0;--coral:#ea580c;--sun:#d97706;
+  --r:18px;--pad:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.035em}
+h1{font-size:clamp(40px,11vw,84px)}
+h2{font-size:clamp(30px,7.5vw,52px);margin:10px 0 14px}
+h3{font-size:21px;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+p.lead{font-size:clamp(17px,4.4vw,20px);color:var(--ink2);max-width:660px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:800 24px Inter,sans-serif;color:var(--green);letter-spacing:-.03em}
+.logo i{display:none}
+.nav ul{display:none;list-style:none;gap:26px;font-size:15px;color:var(--ink2);font-weight:500}
+.nav ul a{text-decoration:none}.nav ul a:hover{color:var(--green)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;background:var(--green);color:#fff;font-weight:600;text-decoration:none;font-size:15px;border:0;box-shadow:0 6px 18px rgba(180,83,9,.22)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:9px 15px;font-size:14px;box-shadow:none}
+@media(min-width:860px){.nav ul{display:flex}}
+.hero{padding:56px 0 64px;position:relative;border:0;background:linear-gradient(180deg,#fffbeb 0%,#fff 85%);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(180,83,9,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(180,83,9,.07) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(180deg,#000,transparent 80%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero .lead{margin:22px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:44px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.stat b{display:block;font:800 clamp(24px,6.5vw,34px)/1.05 Inter,sans-serif;letter-spacing:-.03em;color:var(--green-d)}
+.stat span{font-size:13px;color:var(--ink3)}
+@media(min-width:860px){.stats{grid-template-columns:repeat(4,1fr)}}
+.flow{display:grid;gap:12px;margin-top:30px;counter-reset:s}
+.step{background:var(--bg1);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.step:before{counter-increment:s;content:"0" counter(s);font:500 12px "JetBrains Mono",monospace;color:var(--accent,var(--green));display:block;margin-bottom:8px}
+.step p{color:var(--ink2);font-size:15px;margin-top:6px}
+.step .who{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--accent,var(--green))}
+@media(min-width:860px){.flow{grid-template-columns:repeat(4,1fr)}}
+.roles{display:grid;gap:12px;margin-top:30px}
+.role{border-radius:var(--r);padding:24px;border:1px solid var(--line);background:#fff}
+.role h3{font-size:24px;margin-top:6px}
+.role .tag{font:500 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.role ul{list-style:none;margin-top:14px;display:grid;gap:8px;color:var(--ink2);font-size:15px}
+.role li{padding-left:22px;position:relative}
+.role li:before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:currentColor;opacity:.5}
+.role.eleva{background:#fffbeb;border-color:#fde68a}.role.eleva .tag{color:var(--green)}
+.role.rede{background:#f5f3ff;border-color:#ddd6fe}.role.rede .tag{color:var(--lilac)}
+.role.mandacaru{background:#fffbeb;border-color:#fde68a}.role.mandacaru .tag{color:var(--sun)}
+.role a.more{display:inline-block;margin-top:16px;color:#b45309;font-weight:600;font-size:15px}
+@media(min-width:860px){.roles{grid-template-columns:1.15fr 1fr 1fr}}
+.partners{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+.partner{background:var(--bg1);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.partner .ic{font-size:26px}
+.partner h3{font-size:18px;margin:8px 0 4px}
+.partner p{font-size:14px;color:var(--ink3);line-height:1.5}
+@media(min-width:860px){.partners{grid-template-columns:repeat(4,1fr)}}
+.filters{display:flex;gap:8px;overflow-x:auto;margin:26px calc(var(--pad)*-1) 0;padding:0 var(--pad) 4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;gap:12px;margin-top:18px}
+.card{border-radius:var(--r);padding:22px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card .meta{font:500 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.card h3{margin:10px 0 8px}
+.card p{color:var(--ink2);font-size:15px;flex:1}
+.card .foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.pill{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--bg1);border:1px solid var(--line);color:var(--ink2)}
+.card a{font-size:14px;font-weight:600;color:var(--green-d);text-decoration:none}
+.card[hidden]{display:none}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+.net{margin-top:30px;border-radius:24px;padding:28px 22px;background:linear-gradient(160deg,#fffbeb,#f5f3ff);border:1px solid var(--line)}
+.net ol{list-style:none;display:grid;gap:18px;margin-top:20px}
+.net li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.net li b{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);font:600 15px "JetBrains Mono",monospace;color:var(--green)}
+.net li p{color:var(--ink2);font-size:15px}
+.net li strong{color:var(--ink);display:block;font-size:17px}
+@media(min-width:860px){.net ol{grid-template-columns:repeat(4,1fr)}.net li{grid-template-columns:1fr}}
+.contact .box{margin-top:26px;border-radius:24px;padding:30px 22px;background:var(--green);color:#fff}
+.contact .box h2{color:#fff}
+.contact .box p{color:#fef3c7}
+.contact .box .mono{color:#fde68a!important}
+.contact .box .btn{background:#fff;color:var(--green-d);margin-top:18px;box-shadow:none}
+footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--ink3);font-size:14px;border-top:1px solid var(--line);background:var(--bg1)}
+footer .row{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between}
+footer a{color:var(--ink2)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.logo span{color:var(--cactus)}.flow .step{background:#fff}.hero{background:linear-gradient(180deg,#fffbeb 0%,#fff 85%)}
+.checks{display:grid;gap:10px;margin-top:26px}.check{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:#fff}.check b{width:28px;height:28px;border-radius:50%;background:#dcfce7;color:#166534;display:grid;place-items:center;font-size:15px}.check strong{display:block}.check p{color:var(--ink2);font-size:15px}@media(min-width:860px){.checks{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#topo"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V6M16 16h-6V9M16 20h6v-8" stroke="#166534" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mandacaru</span></a>
+    <ul>
+      <li><a href="#faz">O que fazemos</a></li>
+      <li><a href="#como">Como funciona</a></li>
+      <li><a href="#eleva">Com a Eleva</a></li>
+    </ul>
+    <a class="btn sm" href="#contato">Falar com a gente</a>
+  </div>
+</header>
+<main id="topo">
+<section class="hero">
+  <div class="wrap">
+    <p class="mono">Backoffice de projetos · Bahia</p>
+    <h1>O processo que <em>anda.</em><br>Sem trava no caminho.</h1>
+    <p class="lead">A Mandacaru cuida de todo o backoffice dos projetos aprovados. Simplificamos a burocracia, mantemos cada prazo em dia e garantimos que nenhuma trava pare a execução, do termo de outorga à prestação de contas.</p>
+    <div class="cta">
+      <a class="btn" href="#faz">O que fazemos</a>
+      <a class="btn ghost" href="#eleva">Como trabalhamos com a Eleva</a>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b>+ 10</b><span>projetos aprovados acompanhados</span></div>
+      <div class="stat reveal"><b>+ 50</b><span>bolsistas com cadastro e termos em dia</span></div>
+      <div class="stat reveal"><b>+ 250</b><span>mensalidades de bolsa CAPES pagas</span></div>
+      <div class="stat reveal"><b>5</b><span>editais públicos em execução e prestação</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faz">
+  <div class="wrap">
+    <p class="mono">O que fazemos</p>
+    <h2>Tudo o que o pesquisador não tem tempo de fazer.</h2>
+    <p class="lead">Quem concebe o projeto deve estar pensando no projeto. O resto fica com a gente.</p>
+    <div class="checks">
+      <div class="check reveal"><b>✓</b><div><strong>Termos e aditivos</strong><p>Termos de outorga, aditivos de prazo e de valor, remanejamentos e ofícios junto à agência e à instituição.</p></div></div>
+      <div class="check reveal"><b>✓</b><div><strong>Bolsistas</strong><p>Cadastro, termos, acompanhamento de pagamentos e substituições nos sistemas da FAPESB e da CAPES.</p></div></div>
+      <div class="check reveal"><b>✓</b><div><strong>Compras e notas</strong><p>Cotações, contratos, notas fiscais e conferência de cada despesa dentro das regras do edital.</p></div></div>
+      <div class="check reveal"><b>✓</b><div><strong>Prestação de contas</strong><p>Relatórios técnicos e financeiros, comprovantes organizados e prova de cada passo, no prazo.</p></div></div>
+      <div class="check reveal"><b>✓</b><div><strong>Calendário de prazos</strong><p>Cada prazo do projeto mapeado e avisado antes de vencer. Nada é descoberto na última hora.</p></div></div>
+      <div class="check reveal"><b>✓</b><div><strong>Processos otimizados</strong><p>Fluxos padronizados e automatizados para reduzir retrabalho e tempo de resposta ao máximo.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <p class="mono">Como funciona</p>
+    <h2>Da aprovação ao encerramento.</h2>
+    <div class="flow">
+      <div class="step reveal"><h3>Contratação</h3><p>Assinatura dos termos, abertura das contas e cadastro da equipe e dos bolsistas.</p><span class="who">Semana 1</span></div>
+      <div class="step reveal"><h3>Execução</h3><p>Compras, pagamentos, notas e acompanhamento mensal das bolsas, sem atraso.</p><span class="who">Todo mês</span></div>
+      <div class="step reveal"><h3>Ajustes</h3><p>Aditivos e remanejamentos quando o projeto precisa mudar, antes que vire problema.</p><span class="who">Quando precisar</span></div>
+      <div class="step reveal"><h3>Prestação</h3><p>Relatórios e prestação de contas completos, com cada documento no lugar.</p><span class="who">Encerramento</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="eleva">
+  <div class="wrap">
+    <p class="mono" style="color:#166534">Junto com a Eleva</p>
+    <h2>Eleva constrói. A rede executa. A Mandacaru garante que tudo funcione.</h2>
+    <div class="roles">
+      <div class="role eleva reveal" style="background:#f0fdf4;border-color:#bbf7d0"><span class="tag" style="color:#16a34a">Eleva · tecnologia</span><h3>Projeto técnico, captação e plataformas.</h3><ul><li>Projetos para editais de fomento</li><li>Sistemas e plataformas de gestão</li><li>Conexão com a rede de execução</li></ul><a class="more" style="color:#15803d" href="https://mvpconsultorialtda.github.io/mvp-portfolio-tech-2026/eleva/" data-eleva>Conheça a Eleva →</a></div>
+      <div class="role rede reveal"><span class="tag">Rede parceira · execução</span><h3>Empresas que entregam as partes.</h3><ul><li>Produtos com participação de quem constrói</li><li>Valor captado que fica na Bahia</li></ul></div>
+      <div class="role mandacaru reveal"><span class="tag">Mandacaru · backoffice</span><h3>Burocracia resolvida, prazo cumprido.</h3><ul><li>Termos, bolsistas, notas e contas</li><li>Nenhuma trava na execução</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact">
+  <div class="wrap">
+    <div class="box reveal" style="background:#166534">
+      <p class="mono">Projeto aprovado?</p>
+      <h2>Deixe o backoffice com a gente.</h2>
+      <p>Conte em que fase está o seu projeto e montamos o plano para ele andar sem trava.</p>
+      <a class="btn" id="contato-link" href="#contato" style="color:#166534">Falar com a Mandacaru</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap row">
+    <div><strong style="color:#166534;font-size:18px">Mandacaru</strong><br>Gestão e projetos · Salvador, Bahia</div>
+    <div>Tecnologia: <a href="https://mvpconsultorialtda.github.io/mvp-portfolio-tech-2026/eleva/" data-eleva>Eleva</a><br>Números de nov/2026, do SCBA/CAPES e de termos de outorga.</div>
+  </div>
+</footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
