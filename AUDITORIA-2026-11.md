@@ -23,7 +23,7 @@ Prova antes de promessa (números e resultados logo depois da capa), casos agrup
 | 59 bolsistas | SCBA (HQ-Lab 12, XequeMath 16, EducaHubPlay 12, InventAI 12 IC + 1 mestrado) + 6 IC ativos da Defesa Civil |
 | 253 mensalidades CAPES pagas (R$ 177,1 mil) | Parcelas "utilizadas" no SCBA em 27/11/2026: 66 + 63 + 65 + 59 |
 | 12 projetos em 5 editais | 4 CAPES + 5 Defesa Civil + Jequié + Centelha 3 + LabConect (UNEB 104/2024) |
-| 11 sistemas no ar | XequeMath, EducaHubPlay, HQ-Lab, Cartilhas do HQ-Lab, InventAI, LabConect, app André Fraga + 4 da Defesa Civil |
+| 10 sistemas no ar (era 11; corrigido em 14/12/2026: app André Fraga saiu das lojas) | XequeMath, EducaHubPlay, HQ-Lab, Cartilhas do HQ-Lab, InventAI, LabConect + 4 da Defesa Civil |
 | 18,2 mil visualizações, 133 posts | Painéis dos 4 perfis CAPES, 90 dias até 27/11/2026 |
 
 ## Pendências

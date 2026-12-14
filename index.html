@@ -326,6 +326,8 @@
   .data-table { width: 100%; border-collapse: collapse; font-family: 'Instrument Serif', serif; font-size: 1rem; margin-top: .8rem; }
   .data-table th, .data-table td { text-align: left; padding: .35rem .4rem; border-bottom: 1px solid rgba(255,255,255,.08); }
   .data-table th { font-family: 'JetBrains Mono', monospace; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-lo); font-weight: 400; }
+  .ext-link { color: var(--accent-a); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.15); white-space: nowrap; }
+  .ext-link:hover { border-bottom-color: currentColor; }
   .data-table td.n { font-family: 'JetBrains Mono', monospace; font-size: .8rem; text-align: right; }
   details summary { font-family: 'JetBrains Mono', monospace; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-lo); cursor: pointer; margin-top: .8rem; }
   .group-title { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; color: var(--accent-a); margin: 3.5rem 0 1.4rem; display: flex; align-items: center; gap: 1rem; }
@@ -419,7 +421,7 @@
         <div class="glass kpi reveal"><div class="pre">mais de</div><div class="num">10</div><div class="lbl">projetos aprovados em 5 editais públicos</div><div class="src">CAPES · FAPESB · SECTI/SAEB · UNEB</div></div>
         <div class="glass kpi reveal"><div class="pre">mais de</div><div class="num" style="color: var(--accent-b);">50</div><div class="lbl">bolsistas de graduação e pós alocados nas equipes</div><div class="src">CAPES InovaEDUCAÇÃO + FAPESB Defesa Civil</div></div>
         <div class="glass kpi reveal"><div class="pre">mais de</div><div class="num">250</div><div class="lbl">mensalidades de bolsa CAPES pagas aos estudantes</div><div class="src">SCBA/CAPES · mais de R$ 170 mil</div></div>
-        <div class="glass kpi reveal"><div class="pre">&nbsp;</div><div class="num">11</div><div class="lbl">sistemas e plataformas no ar, com código e manual entregues</div><div class="src">7 públicos + 4 da Defesa Civil</div></div>
+        <div class="glass kpi reveal"><div class="pre">&nbsp;</div><div class="num">10</div><div class="lbl">sistemas e plataformas no ar, com código e manual entregues</div><div class="src">6 públicos + 4 da Defesa Civil</div></div>
         <div class="glass kpi reveal"><div class="pre">mais de</div><div class="num">18 mil</div><div class="lbl">visualizações em 90 dias nos 4 perfis de divulgação científica</div><div class="src">mais de 130 posts · ago–nov 2026</div></div>
       </div>
 
@@ -490,7 +492,7 @@
                 <tr><td>XequeMath, EducaHubPlay, HQ-Lab</td><td>CAPES 003/2025</td><td>Entregues em 10/2026</td></tr>
                 <tr><td>InventAI</td><td>CAPES 003/2025</td><td>Entregue em 11/2026</td></tr>
                 <tr><td>LabConect</td><td>UNEB Proinovação 104/2024</td><td>Entregue</td></tr>
-                <tr><td>App do mandato André Fraga</td><td>Cliente privado</td><td>Nas lojas</td></tr>
+                <tr><td>App do mandato André Fraga</td><td>Cliente privado</td><td>Entregue; depois retirado das lojas</td></tr>
                 <tr><td>5 sistemas da Defesa Civil</td><td>FAPESB 014/2025</td><td>Em execução até 03/2027</td></tr>
                 <tr><td>Turismo de Jequié</td><td>FAPESB/SECTI/SAEB 006/2025</td><td>Contemplado, 24 meses</td></tr>
                 <tr><td>Startup do grupo</td><td>FAPESB Centelha 3</td><td>Aprovada, em contratação</td></tr>
@@ -694,6 +696,23 @@
           </div>
         </a>
 
+      </div>
+
+      <!-- Links e Instagrams das plataformas CAPES -->
+      <div class="glass rounded-3xl p-6 md:p-8 mt-5 md:mt-8 reveal" id="capes-links">
+        <div class="eyebrow mb-2">Acesse e acompanhe</div>
+        <h3 class="mb-2" style="font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.2rem, 3vw, 1.6rem);">As quatro plataformas CAPES no ar e nas redes</h3>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr><th>Plataforma</th><th>Site</th><th>Cartilhas</th><th>Instagram</th></tr></thead>
+            <tbody>
+                <tr><td>XequeMath</td><td><a href="https://xequemath.vercel.app" target="_blank" rel="noopener" class="ext-link">xequemath.vercel.app ↗</a></td><td><a href="https://cartilhas-xequemath.vercel.app" target="_blank" rel="noopener" class="ext-link">Cartilhas ↗</a></td><td><a href="https://www.instagram.com/xequemath_uneb/" target="_blank" rel="noopener" class="ext-link">@xequemath_uneb ↗</a></td></tr>
+                <tr><td>EducaHubPlay</td><td><a href="https://educahubplay.vercel.app" target="_blank" rel="noopener" class="ext-link">educahubplay.vercel.app ↗</a></td><td><a href="https://cartilhas-educahubplay.vercel.app" target="_blank" rel="noopener" class="ext-link">Cartilhas ↗</a></td><td><a href="https://www.instagram.com/educahubplay_uneb/" target="_blank" rel="noopener" class="ext-link">@educahubplay_uneb ↗</a></td></tr>
+                <tr><td>HQ-Lab</td><td><a href="https://hq-lab.vercel.app" target="_blank" rel="noopener" class="ext-link">hq-lab.vercel.app ↗</a></td><td><a href="https://cartilhas-hqlab.vercel.app" target="_blank" rel="noopener" class="ext-link">Cartilhas ↗</a></td><td><a href="https://www.instagram.com/hqlab_uneb/" target="_blank" rel="noopener" class="ext-link">@hqlab_uneb ↗</a></td></tr>
+                <tr><td>InventAI</td><td><a href="https://inventai-uneb.vercel.app" target="_blank" rel="noopener" class="ext-link">inventai-uneb.vercel.app ↗</a></td><td><a href="https://cartilhas-inventai.vercel.app" target="_blank" rel="noopener" class="ext-link">Cartilhas ↗</a></td><td><a href="https://www.instagram.com/inventai_uneb/" target="_blank" rel="noopener" class="ext-link">@inventai_uneb ↗</a></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div class="group-title reveal">Universidade e clientes</div>
